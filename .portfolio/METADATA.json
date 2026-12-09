@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "name": "ReserveNow",
+    "url": "https://github.com/mkokol-cc/ReserveNow",
+    "visibility": "PUBLIC",
+    "type": "backend",
+    "status": "inactivo",
+    "is_demo": false,
+    "created_at": "2023-07-12",
+    "last_activity": "2024-01-03",
+    "default_branch": "main"
+  },
+  "technical": {
+    "languages": [
+      "Java"
+    ],
+    "frameworks": [
+      "Spring Boot (Maven)",
+      "Spring Data JPA",
+      "Spring Security",
+      "Spring Web"
+    ],
+    "libraries": [
+      "Bean Validation (Jakarta Validation)",
+      "JJWT",
+      "Lombok",
+      "Spring Mail",
+      "WebSocket"
+    ],
+    "databases": [
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "architecture": [
+      "Capa de controladores (Spring MVC/REST)",
+      "Capa de repositorios (Spring Data)",
+      "Capa de servicios",
+      "Configuración de seguridad Spring Security",
+      "Modelo de entidades JPA"
+    ],
+    "integrations": [
+      "MercadoPago",
+      "WhatsApp (integración)"
+    ],
+    "infrastructure": [],
+    "testing_tools": [
+      "Pruebas Java (src/test)"
+    ],
+    "capabilities": [
+      "API REST",
+      "Autenticación JWT",
+      "Envío de correo",
+      "Filtro JWT por request",
+      "Hashing de contraseñas",
+      "Persistencia ORM (JPA/Hibernate)",
+      "Seguridad aplicativa"
+    ]
+  },
+  "functional": {
+    "domain": "No determinado",
+    "main_objective": "Proyecto backend en dominio No determinado (objetivo inferido).",
+    "implemented_features": [
+      "Exposición de endpoints REST (evidencia: 13 mapeos detectados)",
+      "Capa de controladores backend (11 archivos)",
+      "Capa/servicios de lógica de negocio (8 archivos detectados)",
+      "Acceso a datos con repositorios Spring Data (13 archivos)",
+      "Modelado de entidades persistentes (7 entidades detectadas)",
+      "Mecanismos de autenticación/autorización (indicios en código/config)",
+      "Integración con MercadoPago (indicios en código/dependencias)",
+      "Presencia de pruebas automatizadas (8 archivos de test/spec)",
+      "Manejo de archivos/uploads (indicio)"
+    ],
+    "partial_features": [
+      "Pipeline CI/CD"
+    ],
+    "planned_features": []
+  },
+  "evaluation": {
+    "technical_complexity": 10,
+    "implementation_depth": 7,
+    "technical_quality": 6,
+    "professional_relevance": 7,
+    "portfolio_potential": 8,
+    "documentation_quality": 4,
+    "confidence": 8
+  },
+  "professional_profiles": [
+    "Backend Developer",
+    "Java Developer",
+    "QA Automation (básico)"
+  ],
+  "limitations": [
+    "README ausente o mínimo: reduce contexto funcional declarativo.",
+    "No se observó configuración de CI/CD en los archivos inspeccionados."
+  ],
+  "analysis": {
+    "date": "2026-12-09",
+    "version": 1,
+    "completeness": "alta (cobertura amplia de archivos clave)",
+    "files_inspected": 70,
+    "files_total": 132
+  }
+}
