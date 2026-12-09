@@ -21,10 +21,13 @@ import com.sistema.modelo.usuario.Usuario;
 @Service
 public class MPServiceImpl implements MPService{
 	
-	private String MPToken = "TEST-7405079288753970-041215-b9acfd241ad71407ba522bda572489f1-554532024";
-	private String urlBackend = "https://879b-170-239-49-21.ngrok-free.app";
-	private String urlWebHookReservas = urlBackend + "/mp/webhook/reserva/payment-state";
-	private String urlWebHookLicencias = urlBackend + "/mp/webhook/licencia/payment-state";
+	@org.springframework.beans.factory.annotation.Value("${mp.access.token:TEST-REPLACE_ME}")
+	private String MPToken;
+	@org.springframework.beans.factory.annotation.Value("${app.backend.url:http://localhost:8080}")
+	private String urlBackend;
+
+	private String urlWebHookReservas() { return urlBackend + "/mp/webhook/reserva/payment-state"; }
+	private String urlWebHookLicencias() { return urlBackend + "/mp/webhook/licencia/payment-state"; }
 
 	@Override
 	public Preference crearPagoLicencia(Usuario u, Licencia l, Pago pago) throws Exception {
@@ -35,7 +38,7 @@ public class MPServiceImpl implements MPService{
 			List<PreferenceItemRequest> items = crearItemsLicencia(l);
 			PreferenceRequest request = PreferenceRequest.builder()
 					.items(items)
-					.notificationUrl(urlWebHookLicencias+"/"+pago.getId())
+					.notificationUrl(urlWebHookLicencias()+"/"+pago.getId())
 					.build();
 			Preference p = client.create(request);
 			return p;
@@ -62,7 +65,7 @@ public class MPServiceImpl implements MPService{
 					.expirationDateFrom(currentOffsetDateTime)
 					.expirationDateTo(currentOffsetDateTime.plusMinutes(cantMinParaPagar))
 					.items(items)
-					.notificationUrl(urlWebHookReservas+"/"+r.getId())
+					.notificationUrl(urlWebHookReservas()+"/"+r.getId())
 					.build();
 			Preference p = client.create(request);
 			return p;

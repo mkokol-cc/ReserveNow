@@ -48,7 +48,7 @@ public class SistemaExamenesBackendApplication implements CommandLineRunner {
 			estadoRepo.save(e4);	
 		}
 		//EstadoRepository
-		//MercadoPago.SDK.setAccessToken("TEST-7405079288753970-041215-b9acfd241ad71407ba522bda572489f1-554532024");
+		// MercadoPago token configurado por env (mp.access.token / MP_ACCESS_TOKEN)
 	}
 
 
