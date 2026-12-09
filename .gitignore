@@ -31,3 +31,13 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local env & secrets
+.env
+.env.*
+!.env.example
+
+# Crash dumps / local artifacts
+hs_err_pid*.log
+replay_pid*.log
+/bin/

@@ -38,7 +38,17 @@ public class NotificationsServiceImpl implements NotificationsService {
     @Autowired
     private JwtUtils jwtUtils;
     
-    private String dominio = "http://localhost:4200";
+    @org.springframework.beans.factory.annotation.Value("${app.frontend.url:http://localhost:4200}")
+    private String dominio;
+
+    @org.springframework.beans.factory.annotation.Value("${whatsapp.token:}")
+    private String whatsappToken;
+
+    @org.springframework.beans.factory.annotation.Value("${whatsapp.phone.id:}")
+    private String whatsappPhoneId;
+
+    @org.springframework.beans.factory.annotation.Value("${spring.mail.from:noreply@example.com}")
+    private String mailFrom;
     
     private String mensajeHTMLBienvenida = "";
     private String mensajeHTMLVtoLicencia = "";
@@ -142,13 +152,12 @@ public class NotificationsServiceImpl implements NotificationsService {
 	
 	private void enviarWhatsApp(String destinatiario, String mensaje) throws Exception {
 		try {
-        	String myToken="EABW2JZCCwhAYBANXz4zZCHNkWfjJklCKwAxbFreLdh8ApSLKtchVHVEqJbRD9b0nllxkdA88yB2ctrEiA7VGGod0akXs8MCWHZBwZCuiYgYnZBp2HgB2oSZCTPh0eYAv5bY1O2DNuRrOR78lFvZBD6g0DMnnbzpLf68bWRjT1qSK9VU5BDcZChYARU7M7HG9lrzM74YHZC7pRfFGrIWtd7BuYPoVgCjCn4KsZD";
-        	String idNumero="101939039559793";
-        	//String numeroDestino="543533451122";
-        	
+            if (whatsappToken == null || whatsappToken.isBlank() || whatsappPhoneId == null || whatsappPhoneId.isBlank()) {
+                throw new Exception("WhatsApp no configurado: defina WHATSAPP_TOKEN y WHATSAPP_PHONE_ID");
+            }
             HttpRequest request = HttpRequest.newBuilder()
-                .uri(new URI("https://graph.facebook.com/v17.0/"+idNumero+"/messages"))
-                .header("Authorization", "Bearer "+myToken)
+                .uri(new URI("https://graph.facebook.com/v17.0/"+whatsappPhoneId+"/messages"))
+                .header("Authorization", "Bearer "+whatsappToken)
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString("{ \"messaging_product\": \"whatsapp\", \"recipient_type\": \"individual\", \"to\": \""+destinatiario+"\", \"type\": \"template\", \"template\": { \"name\": \"hello_world\", \"language\": { \"code\": \"en_US\" } } }"))
                 .build();
@@ -169,7 +178,7 @@ public class NotificationsServiceImpl implements NotificationsService {
 			helper.setText(mensajeHTML, true);
 			helper.setTo(destinatario);
 	        helper.setSubject(asunto);
-	        helper.setFrom("noreply@reservenow.com");
+	        helper.setFrom(mailFrom);
 	        emailSender.send(mimeMessage);
 		} catch (MessagingException e) {
 			throw new Exception(e.getMessage());

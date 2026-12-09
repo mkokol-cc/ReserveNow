@@ -218,24 +218,8 @@ public class NotificationsController{
      
     @PostMapping("/wpp")
     public void sendWpp(){
-        try {
-        	String myToken="EABW2JZCCwhAYBANXz4zZCHNkWfjJklCKwAxbFreLdh8ApSLKtchVHVEqJbRD9b0nllxkdA88yB2ctrEiA7VGGod0akXs8MCWHZBwZCuiYgYnZBp2HgB2oSZCTPh0eYAv5bY1O2DNuRrOR78lFvZBD6g0DMnnbzpLf68bWRjT1qSK9VU5BDcZChYARU7M7HG9lrzM74YHZC7pRfFGrIWtd7BuYPoVgCjCn4KsZD";
-        	String idNumero="101939039559793";
-        	String numeroDestino="543533451122";
-        	
-            HttpRequest request = HttpRequest.newBuilder()
-                .uri(new URI("https://graph.facebook.com/v13.0/"+idNumero+"/messages"))
-                .header("Authorization", "Bearer "+myToken)
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString("{ \"messaging_product\": \"whatsapp\", \"recipient_type\": \"individual\", \"to\": \""+numeroDestino+"\", \"type\": \"template\", \"template\": { \"name\": \"hello_world\", \"language\": { \"code\": \"en_US\" } } }"))
-                .build();
-            HttpClient http = HttpClient.newHttpClient();
-            HttpResponse<String> response = http.send(request,BodyHandlers.ofString());
-            System.out.println(response.body());
-           
-        } catch (URISyntaxException | IOException | InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Ejemplo deshabilitado: configurar WHATSAPP_TOKEN y WHATSAPP_PHONE_ID por variables de entorno.
+        // No incluir credenciales en el código fuente.
     }
     */
 }
